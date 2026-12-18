@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUB MFT: a lighter Home</title>
+<style>
+:root{--bg:#fbf3f1;--card:#fff;--ink:#1c1416;--mute:#6f6366;--line:#eadcd8;--maroon:#6d2a3a;--red:#e01040;--blush:#f6e4e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Arial,Helvetica,sans-serif;color:var(--ink);background:#f4efec}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 20px 60px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:8px 0 8px}
+.lede{color:var(--mute);max-width:42em}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:start}
+.colhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.colhead b{font-size:16px}.colhead span{font-size:12px;color:var(--mute)}
+.frame{height:640px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.frame img{display:block;width:100%;height:auto}
+/* proposed mock */
+.mock{height:640px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.logo{font-weight:900;letter-spacing:-.02em;line-height:.9;font-size:15px}
+.nav{display:flex;gap:14px;font-size:13px;font-weight:700}
+.nav span.on{border-bottom:2px solid var(--red)}
+.pad{padding:16px}
+.hello{font-size:13px;color:var(--mute);margin-bottom:8px}
+.today{background:var(--maroon);color:#fff;border-radius:16px;padding:18px;position:relative}
+.today .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.today h2{font-size:22px;line-height:1.15;margin:6px 0 4px;font-weight:900}
+.today p{font-size:13px;opacity:.9}
+.btnrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:8px 16px}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.6)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.card h3{font-size:14px;margin-bottom:6px}
+.chat{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.chat:first-of-type{border-top:0}
+.badge{background:var(--red);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.small{font-size:12px;color:var(--mute)}
+.fold{margin-top:12px;display:grid;gap:8px}
+.fold .card{padding:11px 14px}
+.theme{background:var(--blush)}
+.n{position:absolute;top:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;z-index:1;border:2px solid #fff}
+.legend{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
+.legend div{display:flex;gap:10px;font-size:14px}
+.legend .n{position:static;flex:none}
+.phones{margin-top:34px;display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.phone{width:300px;height:600px;border:8px solid #222;border-radius:34px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.phone .scr{flex:1;overflow-y:auto;padding:14px}
+.tabs{display:flex;border-top:1px solid var(--line);background:#fff}
+.tabs div{flex:1 1 0;text-align:center;font-size:10px;font-weight:700;padding:8px 0 10px}
+.tabs div i{display:block;width:16px;height:16px;border:2px solid #999;border-radius:4px;margin:0 auto 3px}
+.tabs div.on{color:var(--red)}.tabs div.on i{border-color:var(--red)}
+.phone h2{font-size:19px}
+.why{flex:1;min-width:260px;font-size:14px}
+.why h3{font-size:16px;margin-bottom:8px}.why ul{padding-left:18px}.why li{margin-bottom:6px}
+@media(max-width:860px){.cols,.legend{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">CLUB MFT · Member Experience Proposal · Option: a lighter Home</div>
+<h1>Same Home, with today first</h1>
+<p class="lede">Keeps your content, sections and brand. Changes the order, so a mom sees one thing to do today and her chats before everything else.</p>
+<p class="note">Concept mockup. Content comes from the live Home on Dec 2. Group names and unread counts are made up. Fonts and colors are approximated.</p>
+
+<div class="cols">
+  <div>
+    <div class="colhead"><b>Today</b><span>Live Home, Dec 2. Scroll the picture.</span></div>
+    <div class="frame" tabindex="0" aria-label="Screenshot of today's Home, scrollable"><img src="img/today-home.jpg" alt="Screenshot of the live CLUB MFT member Home" loading="lazy"></div>
+  </div>
+
+  <div>
+    <div class="colhead"><b>Proposed</b><span>Same content, new order. Scroll the mock.</span></div>
+    <div class="mock" tabindex="0" aria-label="Mockup of the lighter Home, scrollable">
+      <div class="topbar">
+        <div class="logo">CLUB<br>MFT</div>
+        <div class="nav"><span class="on">Home</span><span>Practice</span><span>Connect</span><span>Gather</span></div>
+        <div class="small">Profile ▾</div>
+      </div>
+      <div class="pad">
+        <div class="hello">Hi, Jenna. Here's one thing for today.</div>
+
+        <div class="today"><span class="n">1</span>
+          <div class="k">Today · Wed Dec 2 · Week 1: Arrive</div>
+          <h2>Club Night tonight: the Mom Rage Jam</h2>
+          <p>7:30pm MT, with the Drudgework Hackathon. Bring the holiday cards.</p>
+          <div class="btnrow"><span class="btn">Join live</span><span class="btn ghost">Or start with Reset Button 101</span></div>
+        </div>
+
+        <div class="grid">
+          <div class="card"><span class="n">2</span>
+            <h3>Your chats</h3>
+            <div class="chat"><span>CLUB MFT Chat</span><span class="badge">3</span></div>
+            <div class="chat"><span>Your local group</span><span class="badge">1</span></div>
+            <div class="chat"><span>Season-of-life group</span><span class="small">No new</span></div>
+            <div class="small" style="margin-top:6px">Open messages →</div>
+          </div>
+          <div class="card"><span class="n">3</span>
+            <h3>Coming up</h3>
+            <div class="small">Dec 14 · My Smart Friend: Ann Odom</div>
+            <div class="small">Dec 30 · Monthly Breakdown with Elizabeth</div>
+            <div class="small">Jan 14 · Launch Party, Denver</div>
+            <div class="small" style="margin-top:6px">See all events →</div>
+          </div>
+        </div>
+
+        <div class="chips"><span class="n" style="position:static;display:inline-grid;margin-right:2px">4</span><span class="chip">Move</span><span class="chip">Feel</span><span class="chip">Play</span><span class="chip">Learn</span><span class="chip">Together</span><span class="small" style="align-self:center">New? Open your guidebook →</span></div>
+
+        <div class="fold">
+          <div class="card"><span class="n">5</span><div class="row"><b>This week: Arrive</b><span class="small">Dec 1 to 6 · See the week ▾</span></div></div>
+          <div class="card"><span class="n">6</span><div class="row"><b>A note from Elizabeth + Sarah</b><span class="small">Read · Share feedback</span></div></div>
+        </div>
+
+        <div class="card theme" style="margin-top:12px"><h3>This month, we're feelin' Rooted.</h3><div class="small">Slow practices that root you into the floor. Watch Elizabeth's Rooting teaching →</div></div>
+        <div class="card" style="margin-top:12px"><h3>This month's tools</h3><div class="small">Feelin' Journal · The Soundtrack · Conversation Cards · Your Rooting card</div></div>
+        <div class="card" style="margin-top:12px"><h3>Recently added</h3><div class="small">Guilt: Check the Facts · Reset Button 101 · Monthly Teaching with Elizabeth · Your First Exhale</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <div><span class="n">1</span><span><b>One thing for today</b> leads, with a Join live button and a calm alternative. No streak and no catching up.</span></div>
+  <div><span class="n">2</span><span><b>Her chats come up</b> with unread counts, in place of "No updates yet."</span></div>
+  <div><span class="n">3</span><span><b>Coming up</b> moves next to Today. Same events as now.</span></div>
+  <div><span class="n">4</span><span><b>The five strands</b> become a row of chips.</span></div>
+  <div><span class="n">5</span><span><b>The week</b> folds up. Today is already on top, and the rest is one tap away.</span></div>
+  <div><span class="n">6</span><span><b>The founders' letter</b> folds up after the first visit. The feedback link stays.</span></div>
+</div>
+
+<div class="phones">
+  <div class="phone">
+    <div class="scr">
+      <div class="hello">Hi, Jenna.</div>
+      <div class="today" style="padding:14px"><div class="k">Today · Week 1: Arrive</div><h2>Club Night tonight</h2><p>7:30pm MT, the Mom Rage Jam.</p><div class="btnrow"><span class="btn">Join live</span><span class="btn ghost">Reset Button 101</span></div></div>
+      <div class="card" style="margin-top:10px"><h3>Your chats</h3>
+        <div class="chat"><span>CLUB MFT Chat</span><span class="badge">3</span></div>
+        <div class="chat"><span>Your local group</span><span class="badge">1</span></div></div>
+      <div class="chips"><span class="chip">Move</span><span class="chip">Feel</span><span class="chip">Play</span><span class="chip">Learn</span><span class="chip">Together</span></div>
+      <div class="fold"><div class="card"><div class="row"><b>This week</b><span class="small">See ▾</span></div></div><div class="card"><div class="row"><b>Note from Elizabeth + Sarah</b><span class="small">Read</span></div></div></div>
+    </div>
+    <div class="tabs"><div class="on"><i></i>Home</div><div><i></i>Practice</div><div><i></i>Reset</div><div><i></i>Connect</div><div><i></i>Gather</div></div>
+  </div>
+  <div class="why">
+    <h3>On a phone</h3>
+    <ul>
+      <li>The same order, in one column, with a bottom tab bar. The tab bar is already on your dev list.</li>
+      <li>Today and her chats fit on the first screen, with no scrolling past the letter.</li>
+      <li>Everything that moved is still one tap away.</li>
+    </ul>
+    <h3 style="margin-top:18px">What this does not need</h3>
+    <ul>
+      <li>A feed, new post types or a new app.</li>
+      <li>New plugins. The chats and the schedule already exist.</li>
+    </ul>
+  </div>
+</div>
+</div>
+</body>
+</html>

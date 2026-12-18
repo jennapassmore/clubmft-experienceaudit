@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUB MFT App Wireframe</title>
+<style>
+:root{--ink:#1e1b18;--cream:#f9f5f2;--blush:#f2e4e4;--pink:#dc3fa0;--red:#e5103b;--plum:#4a1f2d;--line:#e9dfda;--mute:#756b66}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 Poppins,system-ui,sans-serif;background:var(--blush);color:var(--ink);min-height:100vh;display:grid;place-items:center}
+h1,h2,h3,.logo{font-family:'Titan One',system-ui,sans-serif;font-weight:400;line-height:1.2}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:inherit}
+.phone{width:390px;height:min(800px,calc(100vh - 56px));border:9px solid var(--ink);border-radius:48px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.screen{flex:1;overflow-y:auto;padding:22px 16px;display:flex;flex-direction:column;gap:14px}
+.screen>*{flex:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding:6px 0 12px;font-size:11px}
+.tabs a{text-align:center;text-decoration:none;color:var(--mute)}
+.tabs a.on{color:var(--red);font-weight:700}
+.tabs i{display:block;font-style:normal;font-size:20px}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+.av{width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:block;width:100%}
+.tag{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.small{font-size:12px;color:var(--mute)}
+.media{display:flex;flex-direction:column;justify-content:flex-end;min-height:160px;border-radius:18px;padding:16px;color:#fff;text-decoration:none;width:100%;background:radial-gradient(circle at 80% 15%,#dc3fa0aa,transparent 55%),linear-gradient(140deg,#4a1f2d,#a8213f)}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.moods button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 2px;font-size:11px;text-align:center}
+.moods i{display:block;font-style:normal;font-size:22px}
+.moods button[aria-pressed=true]{border-color:var(--red);background:var(--blush)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:18px;padding:14px;min-height:105px;display:flex;flex-direction:column;justify-content:space-between;background:var(--blush);text-decoration:none}
+.tile.dark{background:var(--ink);color:#fff}.tile.hot{background:var(--pink);color:#fff}.tile.white{background:#fff;border:1px solid var(--line)}
+.btn{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:9px 20px;font-weight:600;text-decoration:none;text-align:center}
+.btn.alt{background:var(--blush);color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.bubble{background:#fff;border-radius:16px;padding:10px 14px;max-width:85%;align-self:flex-start}
+.bubble.me{background:var(--plum);color:#fff;align-self:flex-end}
+.bubble b{display:block;font-size:12px}
+.compose{display:flex;gap:8px;margin-top:auto}
+.compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:9px 16px;background:#fff}
+.player{background:var(--plum);color:#fff;justify-content:center;align-items:center;text-align:center;border-radius:22px;padding:28px 18px;display:flex;flex-direction:column;gap:18px}
+.orb{width:130px;height:130px;border-radius:50%;background:var(--pink);opacity:.85}
+.playing .orb{animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.7)}40%{transform:scale(1.08)}}
+.note{font-size:11px;color:var(--mute);text-align:center;padding-top:6px}
+@media(prefers-reduced-motion:reduce){.playing .orb{animation:none}}
+@media(max-width:500px){.phone{width:100%;height:100dvh;border:0;border-radius:0}.note{display:none}body{display:block}}
+
+/* low-fidelity wireframe overrides */
+:root{--ink:#222;--cream:#fff;--blush:#eee;--pink:#888;--red:#333;--plum:#444;--line:#bbb;--mute:#666}
+body,h1,h2,h3,.logo,button,input{font-family:Arial,Helvetica,sans-serif}
+h1,h2,h3,.logo{font-weight:700}
+.card,.media,.btn,.tile,.hero,.field,.av,.moods button,.chips button,.react button,.nav a,.bubble,.player,.compose input,.orb{box-shadow:none}
+.card,.tile,.nav a,.moods button,.bubble{border-radius:6px!important}
+.media,.hero,.player,.app,.tile.dark,.tile.hot{background:#eee!important;color:#222!important;border:1px solid #bbb;border-radius:6px}
+.app .small,.hero .tag,.app .tag,.tile .small,.tile span{color:#555!important}
+.orb{background:#bbb}
+.moods i,.tabs i{width:20px;height:20px;margin:0 auto 4px;border:1.5px solid currentColor;border-radius:4px}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
+.topbar{width:100%;flex:none;background:#222;color:#fff}
+.topbar summary{cursor:pointer;padding:8px 16px;font-size:12px}
+.topbar nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 10px}
+.topbar span{font-size:12px;color:#ccc}
+.topbar button{border:1px solid #777;border-radius:99px;padding:4px 12px}
+.topbar button[aria-pressed=true]{background:#fff;color:#222;font-weight:700}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0}
+.stage .phone{flex:1;min-height:0;height:auto;max-height:800px}
+@media(max-width:500px){.stage{padding:0;align-items:stretch}.stage .phone{width:100%;height:auto;max-height:none}}
+.pinned{margin:0;border-left:4px solid var(--red);background:var(--blush);padding:8px 10px;font-size:12px;border-radius:4px}
+</style>
+</head>
+<body>
+<details class="topbar" open>
+  <summary>Mockup controls</summary>
+  <nav id="visit" aria-label="Preview Today as"><span>Preview Today as</span><button type="button" aria-pressed="false">First visit</button><button type="button" aria-pressed="true">Regular</button><button type="button" aria-pressed="false">Returning</button></nav>
+</details>
+<div class="stage">
+  <div class="phone">
+    <main class="screen" id="screen"></main>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+  <p class="note">Companion app concept · names and posts are made up · <a href="club-mft-site-lofi.html">back to the site</a></p>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const tabs=[['today','','Today'],['listen','','Practice'],['reset','','Reset'],['chat','','Connect'],['live','','Gather']];
+const moods={boil:['','Boiling over','Rage · Cold Reset','Anger Shift'],flood:['','Flooded','Dread · The 4-6 Breath','Anxiety Shift'],fray:['','Frayed','Touched out · Palm Press','Calm TF Down'],sim:['','Simmering','Guilt · Check the Facts','Confidence Boost']};
+const skills={boil:['Rage · Cold Reset'],flood:['Tears · 5-4-3-2-1','Dread · The 4-6 Breath','Overstimulated · Go Dark & Sigh'],fray:['Touched out · Palm Press','Mental load · Brain Dump','Wired · Squeeze & Release'],sim:['Guilt · Check the Facts']};
+let mood='sim', skill=moods.sim[2];
+const msgs=[['Elizabeth',"Week 1 is open: Arrive. Today's practice is Get Grounded with MB."],['Sample Member','Did it in my parked car. Highly recommend the parked car.'],['Another Sample','Anyone have ten minutes after bedtime tonight?']];
+const bar=t=>`<div class="row"><h2 class="grow">${t}</h2><a class="av" href="#me" aria-label="My profile">J</a></div>`;
+const crisis=`<p class="small">Not for emergencies. In crisis, call or text <a href="tel:988">988</a> or call <a href="tel:911">911</a>. Maternal Mental Health Hotline: <a href="tel:18338526262">1-833-TLC-MAMA</a>.</p>`;
+
+let visit='Regular';
+const done=new Set();
+const steps=[['form','Fill out your welcome form','About 3 minutes'],['practice','Try one practice',"\"You're In\" · about 4 min"],['hi','Say hi','Opens the club chat']];
+const toRegular=label=>`<button class="btn alt" data-visit="Regular">${label}</button>`;
+const firstVisit=()=>bar("You're in,<br>Jenna.")+`<p>Three small things, in any order. There's no wrong way to do this.</p><p class="small" aria-live="polite">${done.size} of 3 done</p>`+
+ steps.map(([id,t,sub],i)=>`<button class="card row" data-step="${id}"><span class="av">${done.has(id)?'✓':i+1}</span><span class="grow"><b>${t}</b><br><span class="small">${done.has(id)?'Done':sub}</span></span></button>`).join('')+toRegular('Skip for now');
+const returning=()=>bar('Welcome back.<br>No catching up needed.')+`<p>Here's one thing, if you want it.</p>
+ <a class="media" href="#player" data-skill="Overstimulated · Go Dark &amp; Sigh"><span>One thing to try · 2–3 min</span><h2>▶ Overstimulated · Go Dark &amp; Sigh</h2><span>It works at almost any intensity.</span></a>
+ <a class="card" href="#live" style="text-decoration:none"><b>Or just come say hi</b><br><span class="small">Club Night, Wednesday 7:30pm MT. Cameras optional.</span></a>`+toRegular('Show me today');
+
+const views={
+today:()=>{if(visit==='First visit') return firstVisit(); if(visit==='Returning') return returning();const [,,s,l]=moods[mood];return bar("Hey Jenna.<br>How's it going in there?")+
+ `<div class="moods">${Object.entries(moods).map(([k,[i,n]])=>`<button data-mood="${k}" aria-pressed="${k===mood}"><i>${i}</i>${n}</button>`).join('')}</div>
+ <a class="media" href="#player" data-skill="${s}"><span>Try this · 2–3 min</span><h2>▶ ${s}</h2><span>Pair it with: ${l}</span></a>
+ <div class="bento">
+  <a class="tile white" href="#practice"><span class="tag">Today · Move</span><h3>Get Grounded with MB</h3></a>
+  <a class="tile dark" href="#live"><span class="small" style="color:#f7a8d4">Wed 7:30 MT</span><h3>Club Night</h3></a>
+  <a class="tile hot" href="#listen"><span>Playlist</span><h3>Rooting</h3></a>
+  <a class="tile" href="#root"><span class="tag">One small root</span><h3>Choose today's</h3></a>
+ </div>`},
+reset:()=>bar('Reset')+`<p>How intense is it right now?</p>
+ <div class="moods">${Object.entries(moods).map(([k,[i,n]])=>`<button data-mood="${k}" aria-pressed="${k===mood}"><i>${i}</i>${n}</button>`).join('')}</div>
+ ${skills[mood].map(s=>`<a class="card" href="#player" data-skill="${s}" style="text-decoration:none"><h3>▶ ${s}</h3><span class="small">Watch or just listen</span></a>`).join('')}${crisis}`,
+player:()=>`<a href="#reset">← Back</a><div class="player" id="player"><div class="orb"></div><h2>${skill}</h2><p>Audio from Elizabeth would play here.</p><button class="btn" id="play">▶ Start</button></div>${crisis}`,
+practice:()=>`<a href="#listen">← Practice</a><div class="media" style="min-height:230px"><h2>▶ Get Grounded with MB</h2><span>Week 1: Arrive</span></div><p>Thursday's Move practice.</p><button class="btn" aria-pressed="false">I did it</button>`,
+live:()=>bar('Gather')+[['Wednesdays · 7:30pm MT','Club Night'],['Mon Dec 14 · 10am MT','My Smart Friend: Ann Odom'],['Wed Dec 30','Monthly Breakdown'],['Thu Jan 14 · Denver','Launch Party']].map(([a,b])=>`<div class="card row"><div class="grow"><span class="tag">${a}</span><b>${b}</b></div><button class="btn alt" aria-pressed="false" aria-label="Remind me about ${b}">Remind</button></div>`).join(''),
+root:()=>`<a href="#today">← Today</a>`+bar('One small root')+`<p>What's one small way to choose yourself today? Pick one.</p>`+['Drink water sitting down','Step outside for one breath','Text a friend back','Put one song on, loud'].map(r=>`<button class="card" data-root aria-pressed="false">${r}</button>`).join('')+`<p class="small">No streaks. No catching up.</p>`,
+chat:()=>bar('Connect')+`<h3>CLUB MFT Chat</h3><p class="small">What's said here stays here.</p><div class="pinned"><b>Pinned:</b> In crisis, call or text <a href="tel:988">988</a> or call 911. Maternal Mental Health Hotline: <a href="tel:18338526262">1-833-TLC-MAMA</a>.</div>${msgs.map(([w])=>`<div class="bubble${w==='Jenna'?' me':''}"><b>${w}</b><span class="msg"></span></div>`).join('')}<form class="compose"><input placeholder="Say what you need…" aria-label="Message"><button class="btn">Send</button></form>`,
+listen:()=>bar('Practice')+`<a class="card" href="#practice" style="text-decoration:none"><span class="tag">Today's class · Move</span><b>▶ Get Grounded with MB</b></a><h3>Soundtrack</h3><div class="media"><span>December</span><h2>Rooting</h2></div>`+[...Object.values(moods).map(([,n,,l])=>[n,l]),['Heavy','Mood Boost'],['In-between','Vibin'],['Wednesdays','Mom Rage Jam mix']].map(([n,l])=>`<div class="card row"><div class="grow"><span class="tag">${n}</span><b>${l}</b></div><button class="btn alt" aria-pressed="false" aria-label="Play ${l}">▶</button></div>`).join(''),
+me:()=>bar('Me')+`<div class="card"><span class="tag">This month's card</span><h3>The Rooting card</h3><button class="btn alt">Set as wallpaper</button></div><div class="card"><span class="tag">Journal</span><h3>This week's prompt</h3><p class="small">Opens the Feelin' Journal.</p></div><div class="card"><span class="tag">Notifications</span><label class="row"><span class="grow">Club Night reminder</span><input type="checkbox" checked></label><label class="row"><span class="grow">Sunday: new practices</span><input type="checkbox" checked></label><label class="row"><span class="grow">10 Minutes Today pings</span><input type="checkbox"></label></div><div class="card"><b>On the website</b><p class="small">Full library, perks, group browsing, account and billing.</p><a class="btn" href="club-mft-site-lofi.html">Open the site</a></div>`
+};
+const parent={player:'reset',practice:'listen',root:'today'};
+function render(){
+  const id=views[route]?route:'today';
+  $('#screen').innerHTML=views[id]();
+  $$('#visit button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===visit));
+  $$('.msg').forEach((m,i)=>m.textContent=msgs[i][1]);
+  $('#tabs').innerHTML=tabs.map(([t,i,l])=>`<a href="#${t}" class="${t===(parent[id]||id)?'on':''}"><i>${i}</i>${l}</a>`).join('');
+  $('#screen').scrollTop=id==='chat'?1e6:0;
+}
+let route=location.hash.slice(1);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  e.preventDefault();
+  route=a.getAttribute('href').slice(1);
+  if(location.protocol==='data:') render(); else location.hash=route;
+});
+$$('#visit button').forEach(b=>b.onclick=()=>{visit=b.textContent;route='today';if(location.protocol!=='data:') location.hash=route;render();});
+addEventListener('hashchange',()=>{route=location.hash.slice(1);render();});render();
+
+$('#screen').addEventListener('click',e=>{
+  const link=e.target.closest('[data-skill]'); if(link) skill=link.dataset.skill;
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.visit){visit=b.dataset.visit;render();}
+  else if(b.dataset.step){done.add(b.dataset.step);if(b.dataset.step==='hi'){route='chat';if(location.protocol!=='data:') location.hash=route;}render();}
+  else if(b.dataset.mood){mood=b.dataset.mood;render();}
+  else if(b.id==='play'){const on=$('#player').classList.toggle('playing');b.textContent=on?'❚❚ Pause':'▶ Start';}
+  else if(b.hasAttribute('data-root')){$$('[data-root]').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.style.background=x===b?'var(--blush)':'';});}
+  else if(b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+});
+$('#screen').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=e.target.querySelector('input').value.trim(); if(!v) return;
+  msgs.push(['Jenna',v]);render();
+});
+</script>
+</body>
+</html>

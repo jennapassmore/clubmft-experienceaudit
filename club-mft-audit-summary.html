@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUB MFT Audit Summary</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 Arial,Helvetica,sans-serif;color:#222;max-width:900px;margin:0 auto;padding:28px 16px}
+h1{font-size:24px}h2{font-size:16px;margin:26px 0 8px}
+.sub{color:#666;margin:4px 0 16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{border:1px solid #bbb;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eee;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tag{font-size:11px;border:1px solid #999;border-radius:99px;padding:1px 8px;white-space:nowrap}
+ul{padding-left:20px}li{margin-bottom:4px}
+.box{border:1px solid #bbb;border-radius:6px;padding:12px 14px;background:#f7f7f7}
+</style>
+</head>
+<body>
+<h1>CLUB MFT member area: audit summary</h1>
+<p class="sub">What I looked at, what I recommended, and why. Dec 2026, beta.</p>
+
+<h2>How I did it</h2>
+<ul>
+<li>Walked the logged-in desktop site: Home, Start Here, The Reset Button, Community, The Soundtrack, Resources, Join Live and Perks.</li>
+<li>Read the live content and structure, then drew three layout options, picked one, and built wireframes of the site and a companion app.</li>
+<li>Later read the team's Dec 16 Product Design Plan. My recommendations were made <b>before</b> I read it, and several match what members are already telling the team.</li>
+</ul>
+
+<h2>Findings and recommendations</h2>
+<div class="scroll"><table>
+<tr><th>What I saw</th><th>Recommendation</th><th>Why</th><th>Confidence</th></tr>
+<tr>
+ <td>The member area reads like a marketing site: a hero, a long scroll of sections, a carousel and a letter, with the community a few clicks away.</td>
+ <td>Make Home a <b>feed</b>: today's practice, notes from the founders and posts from moms, in one place.</td>
+ <td>Members come for each other as well as the content. A feed puts the social side on the front door. My own reaction, and the first thing I noticed, was that it feels "too much like a website."</td>
+ <td><span class="tag">Medium</span> my read plus my own reaction; not tested with members</td>
+</tr>
+<tr>
+ <td>Home shows the week's schedule, a monthly theme, five strands and recently added classes all at once.</td>
+ <td>Lead with <b>one thing for today</b>. Add a first-visit version (three steps) and a returning version.</td>
+ <td>A lot of choice at once is the opposite of what the club promises. The plan says beta members find it "too much, too fast" and want to know what to do today.</td>
+ <td><span class="tag">High</span> matches their beta feedback</td>
+</tr>
+<tr>
+ <td>The club says "no streaks, no catching up, no falling behind," but nothing on Home acts on that for someone who's been away.</td>
+ <td>A <b>returning screen</b>: "No catching up needed," with one thing to try.</td>
+ <td>It makes the stated promise visible at the moment someone is most likely to feel behind. It also fits the plan's rule: no streaks, no missed-day counts, no guilt.</td>
+ <td><span class="tag">Medium</span> a hypothesis to test</td>
+</tr>
+<tr>
+ <td>The Reset Button asks "how intense is it right now?" and then "what are you feeling?" It is built for hard moments, but sits among everything else.</td>
+ <td>A <b>companion app</b> built around Reset, with Today, Practice, Connect and Gather. Keep a reset button on every page of the site.</td>
+ <td>There are two kinds of visits: a calm browse and an urgent moment. They need different designs, and the urgent one needs the fewest taps.</td>
+ <td><span class="tag">Medium</span> sound logic; the real need isn't confirmed</td>
+</tr>
+<tr>
+ <td>Nine items in the menu. Messages and Community overlap, and Reset appears twice.</td>
+ <td>Four sections plus a reset button: <b>Home, Practice, Connect, Gather</b>. Perks, Saved and account sit in a profile menu.</td>
+ <td>Fewer choices, one place to talk to people, and a phone menu that fits without swiping. I chose three verbs for three moods as the section names.</td>
+ <td><span class="tag">Medium-high</span> the plan lists mobile nav and a bottom tab bar as open work</td>
+</tr>
+<tr>
+ <td>The chat guidelines ask moms to say what they need ("just venting," "has anyone been through this?") and add content notes before heavy topics. The post box doesn't help with either.</td>
+ <td><b>Post types</b> and an optional <b>content note</b> on the post box.</td>
+ <td>It builds the club's own rules into the interface, so they don't depend on each mom remembering them.</td>
+ <td><span class="tag">Medium</span> needs moderator input</td>
+</tr>
+<tr>
+ <td>A feedback prompt sits in the middle of Home. The beta asks for feedback "anytime."</td>
+ <td>A <b>feedback button on every page</b>.</td>
+ <td>People notice things while they're in the middle of something else.</td>
+ <td><span class="tag">Medium</span></td>
+</tr>
+<tr>
+ <td>Crisis resources appear on the Reset and Community pages.</td>
+ <td>Keep them. Also <b>pin them in every chat</b> in the wireframes.</td>
+ <td>The plan says they are pinned in every chat already. My wireframes didn't show that yet.</td>
+ <td><span class="tag">High</span> a gap in my mockups</td>
+</tr>
+</table></div>
+
+<h2>What I did not see</h2>
+<ul>
+<li>The sign-up and checkout flow, billing, or the account pages beyond the menu.</li>
+<li>The site on a phone. The plan says navigation, logins and getting back to home are problems; I haven't confirmed which in detail.</li>
+<li>The chat itself (private), group content or any member's posts. Names and posts in the wireframes are made up.</li>
+<li>Any member research. The journey map's stages and feelings are assumptions.</li>
+</ul>
+
+<h2>Worth testing with beta members</h2>
+<ul>
+<li>Show only the section names and ask, "Where would you find this month's playlist? Where would you go to talk to someone?"</li>
+<li>Show the first-visit and returning Home screens next to the current one and ask which feels easier.</li>
+<li>Ask: What did you do first? When did you last open it, and why? Was there a moment you wanted it but didn't use it?</li>
+</ul>
+<p class="box" style="margin-top:14px">Everything here is a hypothesis built from looking at the product, not from asking members. The goal is to give the team something concrete to react to.</p>
+</body>
+</html>

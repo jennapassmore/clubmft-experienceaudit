@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUB MFT Site Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e1b18;--cream:#f9f5f2;--blush:#f2e4e4;--pink:#dc3fa0;--red:#e5103b;--plum:#4a1f2d;--line:#e9dfda;--mute:#756b66}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.55 Poppins,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2,h3,.logo{font-family:'Titan One',system-ui,sans-serif;font-weight:400;line-height:1.2}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.shell{max-width:1200px;margin:0 auto;padding:18px 16px 90px;display:grid;grid-template-columns:200px minmax(0,1fr) 280px;gap:20px;align-items:start}
+.side{position:sticky;top:18px;display:grid;gap:14px}
+.logo{font-size:26px;line-height:.9}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.nav{display:grid;padding:8px}
+.nav a{padding:8px 12px;border-radius:12px;font-weight:500}
+.nav a.on{background:var(--blush);font-weight:700}
+.col{display:grid;gap:14px;min-width:0}
+.btn{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:8px 18px;font-weight:600;text-align:center}
+.btn.alt{background:var(--blush);color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.tag{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.small{font-size:12px;color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+.av{width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.media{border-radius:14px;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;background:radial-gradient(circle at 80% 15%,#dc3fa0aa,transparent 55%),linear-gradient(140deg,#4a1f2d,#a8213f);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.chips,.react{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.react{margin-top:12px}
+.react button{background:var(--cream);border-radius:99px;padding:5px 12px;font-size:12px}
+.react button[aria-pressed=true]{background:var(--blush);color:var(--red);font-weight:700}
+.field{width:100%;border:1px solid var(--line);border-radius:99px;padding:9px 16px;background:var(--cream)}
+.hero{background:var(--plum);color:#fff;border-radius:20px;padding:22px}
+.hero h1{font-size:28px}
+.app{background:var(--ink);color:#fff}
+.app .small{color:#cfc6c1}
+.crisis{border-left:4px solid var(--red)}
+ul{padding-left:18px}
+.bottom{display:none}
+@media(max-width:960px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .left{display:none}.side{position:static}
+ .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);overflow-x:auto;z-index:5}
+ .bottom a{flex:1 0 76px;text-align:center;padding:10px 4px;font-size:11px}
+ .bottom a.on{color:var(--red);font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side left">
+    <a class="logo" href="#home">CLUB<br>MFT</a>
+    <nav class="card nav"></nav>
+    <a class="btn" href="#reset">🔘 I need a reset</a>
+  </aside>
+  <main class="col" id="main"></main>
+  <aside class="side">
+    <div class="card"><span class="tag">Wednesdays · 7:30pm MT</span><h3>Club Night</h3><p class="small">9:30 ET · 8:30 CT · 6:30 PT</p><a class="btn" href="#live" style="margin-top:8px">Join live</a></div>
+    <div class="card"><span class="tag">Coming up</span><p><b>Dec 14</b> · My Smart Friend: Ann Odom<br><b>Dec 30</b> · Monthly Breakdown<br><b>Jan 14</b> · Launch Party, Denver</p><a class="small" href="#live">See all →</a></div>
+    <div class="card app"><span class="tag" style="color:#f7a8d4">Companion app · idea</span><h3>CLUB MFT in your pocket</h3><p class="small">Reset skills, today's practice and chat, one thumb away.</p><a class="btn" href="club-mft-app.html" style="margin-top:8px">Preview the app</a></div>
+    <p class="small">Concept mockup. Member names, posts and counts are made up.</p>
+  </aside>
+</div>
+<nav class="bottom"></nav>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pages=[['home','🏠','Home'],['library','▶️','Library'],['reset','🔘','Reset'],['community','👯','Community'],['live','📅','Live'],['music','🎧','Soundtrack'],['resources','📓','Resources'],['perks','🎁','Perks']];
+const head=(tag,title,sub)=>`<div class="hero"><span class="tag" style="color:#f7a8d4">${tag}</span><h1>${title}</h1><p>${sub}</p></div>`;
+const tile=(tag,title,text='',btn='')=>`<div class="card"><span class="tag">${tag}</span><h3>${title}</h3><p class="small">${text}</p>${btn?`<button class="btn alt" style="margin-top:10px">${btn}</button>`:''}</div>`;
+const reacts=(...r)=>`<div class="react">${r.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`;
+const post=(who,meta,body,r,type)=>`<article class="card" data-type="${type}"><div class="row"><div class="av">${who[0]}</div><div><b>${who}</b><div class="small">${meta}</div></div></div><p style="margin-top:10px">${body}</p>${reacts(...r)}</article>`;
+const crisis=`<div class="card crisis"><b>For hard moments, not emergencies.</b><p class="small">In crisis, call or text 988, or call 911. Pregnant or postpartum and struggling? The National Maternal Mental Health Hotline is 1-833-TLC-MAMA, 24/7.</p></div>`;
+
+const classes=[['Start here',"You're In: How to Use CLUB MFT"],['Start here','Meet the Faculty'],['Start here','Reset Button 101'],['Move','Get Grounded with MB'],['Feel','Your First Exhale with Elizabeth'],['Feel','Monthly Teaching · Rooting'],['Reset','Guilt · Check the Facts'],['Reset','Mental load · Brain Dump'],['Reset','Wired · Squeeze & Release']];
+const bands=[['9–10','Boiling over',['Rage · Cold Reset']],['7–8','Flooded',['Tears · 5-4-3-2-1','Dread · The 4-6 Breath','Overstimulated · Go Dark & Sigh']],['5–6','Frayed',['Touched out · Palm Press','Mental load · Brain Dump','Wired · Squeeze & Release']],['3–4','Simmering',['Guilt · Check the Facts']]];
+const lists=[['Boiling over','Anger Shift'],['Flooded','Anxiety Shift'],['Frayed','Calm TF Down'],['Heavy','Mood Boost'],['Doubting','Confidence Boost'],['Simmering','Vibin']];
+
+const views={
+home:()=>`
+ <div class="chips" id="filter"><button aria-pressed="true" data-f="all">Everything</button><button aria-pressed="false" data-f="practice">Practices</button><button aria-pressed="false" data-f="moms">From moms</button><button aria-pressed="false" data-f="hosts">From hosts</button></div>
+ <form class="card row" id="compose"><div class="av">J</div><input class="field grow" placeholder="What's one small root you chose today?" aria-label="New post"><button class="btn">Post</button></form>
+ <div class="col" id="feed">
+ <article class="card" data-type="practice"><span class="tag">Today · Thu Dec 3 · Move</span><div class="media"><h2>▶ Get Grounded with MB</h2>Week 1: Arrive</div>${reacts('❤️ Needed this','🌱 Did it','🔖 Save')}</article>
+ ${post('Elizabeth + Sarah','Pinned · Beta welcome',"Use the club as much or as little as feels doable, then tell us what's working and what isn't.",['🤘 Rock on','📝 Share feedback'],'hosts')}
+ <article class="card" data-type="hosts" style="background:var(--blush)"><span class="tag">Conversation card · Week 1</span><h2 style="margin:8px 0">This week's question goes here</h2><input class="field" placeholder="My answer…" aria-label="Answer"></article>
+ ${post('Sample Member','Toddler Years · 2h · Just venting','Hid in the pantry and did the 4-6 breath. Ate three crackers. Counting it.',['🫶 Same','👏 Go you','💬 4 replies'],'moms')}
+ <article class="card row" data-type="moms"><div class="av">10</div><div class="grow"><b>10 Minutes Today</b><div class="small">Someone has ten minutes free. Practice together?</div></div><button class="btn alt" aria-pressed="false">I'm in</button></article>
+ <article class="card" data-type="practice"><span class="tag">New · The Reset Button</span><h3>Guilt · Check the Facts</h3><p class="small">2–3 minutes · watch or just listen</p>${reacts('▶ Watch','🔖 Save')}</article>
+ ${post('Another Sample','Denver & Front Range · 5h','Walk around the lake Saturday morning? Strollers and bad moods welcome.',['🙋 I\'m in','💬 2 replies'],'moms')}
+ </div>
+ <p class="small" style="text-align:center">🌱 You're caught up. Go be a person.</p>`,
+library:()=>head('Five strands, one whole you','Library','Move, Feel, Play, Learn and Together. No streaks, no catching up.')+
+ `<div class="chips" id="strand">${['All','Start here','Move','Feel','Reset','Play','Learn','Together'].map((s,i)=>`<button aria-pressed="${!i}">${s}</button>`).join('')}</div>
+ <div class="grid">${classes.map(([s,t])=>`<div class="card" data-s="${s}"><div class="media" style="min-height:90px">▶</div><span class="tag">${s}</span><h3>${t}</h3></div>`).join('')}</div><p class="small" id="none" hidden>Nothing here yet. New practices open every Sunday.</p>`,
+reset:()=>head('The Reset Button','For the moment you\'re feeling way too much.','How intense is it right now? Two to three minutes each.')+crisis+
+ bands.map(([n,name,skills])=>`<div class="card"><span class="tag">${n} out of 10</span><h2>${name}</h2><div class="react">${skills.map(s=>`<button aria-pressed="false">▶ ${s}</button>`).join('')}</div></div>`).join('')+
+ `<p class="small">Coming in January: Overwhelm · Scream &amp; Shake, About to snap · Straw Breath.</p>`,
+community:()=>head('Community','Find the mom friends you need.','Share your experience, not advice. What\'s said here stays here.')+
+ `<div class="card row"><div class="grow"><h3>CLUB MFT Chat</h3><p class="small">The whole club. December's home base.</p></div><button class="btn">Open chat</button></div>
+ <h2>Season of life</h2><div class="grid">${[['Pregnancy','Expecting now'],['Postpartum','The first year'],['Toddler Years','Ages 1 to 4'],['Big Kids','Ages 5 to 12'],['Teens & Grown Kids','Ages 13+']].map(([a,b])=>tile(b,a,'','Join')).join('')}</div>
+ <h2>Local</h2><div class="grid">${tile('IRL','Denver & Front Range','','Join')+tile('IRL','SF Bay Area','','Join')+tile('Anywhere else','Find Your Local MFTs','','Join')}</div>
+ <div class="card"><span class="tag">Before you post</span><ul><li>No judgment.</li><li>"What helped me was…" instead of "You should…"</li><li>Add a content note before heavy topics.</li><li>No screenshots, no kids' faces.</li><li>No selling.</li></ul></div>`,
+live:()=>head('Join live','See you Wednesday.','Cameras optional. You join on mute, no passcode.')+
+ [['Every Wednesday · 7:30pm MT','Club Night','Ten minutes of the Mom Rage Jam, then the night\'s session.'],['Mon Dec 14 · 10am MT','My Smart Friend: Ann Odom',''],['Wed Dec 30','Monthly Breakdown with Elizabeth','Right after the Rage Jam.'],['Thu Jan 14 · Denver','CLUB MFT Launch Party','Members only.']].map(([a,b,c])=>`<div class="card row"><div class="grow"><span class="tag">${a}</span><h3>${b}</h3><p class="small">${c}</p></div><button class="btn alt" aria-pressed="false">Remind me</button></div>`).join(''),
+music:()=>head('December','Rooting','Jazz, soul, hip-hop and deep cuts for choosing yourself, one song at a time.')+
+ `<h2>Meet yourself where you are</h2><div class="grid">${lists.map(([m,n])=>tile('If you\'re '+m.toLowerCase(),n,'','▶ Play')).join('')}</div>
+ <div class="grid">${tile('Wednesdays','The Mom Rage Jam mix','Pick your song before Club Night.','Open')+tile('We listen','Request a song','It might land on next month\'s playlist.','Request')}</div>`,
+resources:()=>head('December','Your Rooting kit','Download it, print it, save it to your phone.')+
+ `<div class="grid">${tile('Printable PDF · 8 pages',"The Feelin' Journal",'One page a week.','Download')+tile('Phone + fridge','The Rooting card','Choose one small root today.','Download')+[1,2,3,4].map(w=>tile('Conversation card','Week '+w,'','Download')).join('')}</div>`,
+perks:()=>head('Members only','Perks','Your membership, extended.')+
+ `<div class="grid">${tile('Early access','Mom Dance Party tickets','Before the public, plus member pricing.')+tile('Shelby Williams','50% off','First one-on-one somatic healing session.')+tile('Mary Beth LaRue','A free month','Embodied virtual membership, code MFT.')+tile('NRG Dance Fitness','15% off','NRG instructor training.')}</div><p class="small">Brand partner offers arrive in January.</p>`
+};
+
+$$('.nav,.bottom').forEach(n=>n.innerHTML=pages.map(([id,i,l])=>`<a href="#${id}" data-p="${id}">${i} ${l}</a>`).join(''));
+function show(){
+  const id=views[route]?route:'home';
+  $('#main').innerHTML=views[id]();
+  $$('[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===id));
+  scrollTo(0,0);
+}
+let route=location.hash.slice(1);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  e.preventDefault();
+  route=a.getAttribute('href').slice(1);
+  if(location.protocol==='data:') show(); else location.hash=route;
+});
+addEventListener('hashchange',()=>{route=location.hash.slice(1);show();});show();
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const group=b.closest('.chips');
+  if(group){
+    [...group.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    if(group.id==='filter') $$('#feed>[data-type]').forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.type!==b.dataset.f);
+    if(group.id==='strand'){
+      let n=0;
+      $$('[data-s]').forEach(c=>{c.hidden=b.textContent!=='All'&&c.dataset.s!==b.textContent; if(!c.hidden)n++;});
+      $('#none').hidden=n>0;
+    }
+  } else if(b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=e.target.querySelector('input'), text=input.value.trim(); if(!text) return;
+  $('#feed').insertAdjacentHTML('afterbegin',post('Jenna','Just now','',['🌱 Root'],'moms'));
+  $('#feed p').textContent=text; input.value='';
+});
+</script>
+</body>
+</html>

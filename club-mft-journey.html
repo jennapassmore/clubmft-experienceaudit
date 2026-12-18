@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUB MFT Journey Map</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:13px/1.45 Arial,Helvetica,sans-serif;color:#222;background:#fff;padding:24px 16px}
+.wrap{max-width:1160px;margin:0 auto}
+h1{font-size:24px}h2{font-size:16px;margin:28px 0 10px}
+.sub{color:#666;margin:4px 0 18px}
+.scroll{overflow-x:auto}
+.map{min-width:920px}
+.lane{display:grid;grid-template-columns:110px repeat(5,1fr);gap:8px;margin-bottom:8px}
+.label{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#666;padding-top:10px}
+.cell{border:1px solid #bbb;border-radius:6px;padding:10px}
+.stage{background:#222;color:#fff;border-color:#222;font-weight:700;font-size:14px}
+.stage span{display:block;font-weight:400;font-size:11px;opacity:.75}
+.think{background:#eee;border-color:#eee;font-style:italic}
+.risk{border-style:dashed;border-color:#b3123a}
+.fix{border:2px solid #222}
+.curve{grid-column:2/-1;border:1px solid #bbb;border-radius:6px}
+.curve svg{display:block;width:100%;height:170px}
+.curve text{font:11px Arial,sans-serif;fill:#444}
+.paths{display:grid;gap:10px}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.path b{width:110px}
+.step{border:1px solid #bbb;border-radius:99px;padding:6px 14px}
+.note{color:#666;margin-top:24px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>CLUB MFT member journey</h1>
+<p class="sub">Draft hypothesis for the redesigned site and companion app. Not yet tested with members.</p>
+<div class="scroll"><div class="map">
+  <div class="lane">
+    <div></div>
+    <div class="cell stage">1. Arrive<span>Day 1</span></div>
+    <div class="cell stage">2. First connection<span>Week 1</span></div>
+    <div class="cell stage">3. Weekly rhythm<span>Ongoing</span></div>
+    <div class="cell stage">4. Hard moment<span>Any time</span></div>
+    <div class="cell stage">5. Drift and return<span>Weeks later</span></div>
+  </div>
+  <div class="lane">
+    <div class="label">Thinking</div>
+    <div class="cell think">"Where do I start?"</div>
+    <div class="cell think">"Is anyone here? Is it safe to say something?"</div>
+    <div class="cell think">"What's new, and what can I manage?"</div>
+    <div class="cell think">"I need help right now."</div>
+    <div class="cell think">"I've missed so much."</div>
+  </div>
+  <div class="lane">
+    <div class="label">Doing</div>
+    <div class="cell">Logs in, fills out the welcome form, watches "You're In"</div>
+    <div class="cell">Reads posts, joins a group in Connect, says hi</div>
+    <div class="cell">Gets the Sunday email, does a practice, joins Wednesday Club Night</div>
+    <div class="cell">Taps "I need a reset," picks a feeling, listens</div>
+    <div class="cell">Comes back after time away</div>
+  </div>
+  <div class="lane">
+    <div class="label">Touchpoint</div>
+    <div class="cell">Site: login, guidebook</div>
+    <div class="cell">Site: Home feed, Connect</div>
+    <div class="cell">Email, Home feed, Practice, Gather</div>
+    <div class="cell">App: Reset</div>
+    <div class="cell">Email or app notification, then Home</div>
+  </div>
+  <div class="lane">
+    <div class="label">Feeling<br>(assumed)</div>
+    <div class="curve">
+      <!-- x positions are the centres of five equal columns -->
+      <svg viewBox="0 0 1000 170" preserveAspectRatio="none" role="img" aria-label="Assumed feeling: curious on arrival, nervous at first connection, settled in the weekly rhythm, overwhelmed in a hard moment, hesitant on return">
+        <line x1="0" y1="85" x2="1000" y2="85" stroke="#ccc" stroke-dasharray="4 4"/>
+        <polyline points="100,60 300,100 500,40 700,140 900,105" fill="none" stroke="#222" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);text-align:center;padding-bottom:8px"><span>Curious</span><span>Nervous</span><span>Settled</span><span>Overwhelmed</span><span>Hesitant</span></div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="label">Could break</div>
+    <div class="cell risk">Lands straight in the feed with no starting point</div>
+    <div class="cell risk">Quiet groups, nerves about posting first</div>
+    <div class="cell risk">Email may drop them on Home, not the practice</div>
+    <div class="cell risk">Login friction, too many choices</div>
+    <div class="cell risk">A long feed and old dates feel like falling behind</div>
+  </div>
+  <div class="lane">
+    <div class="label">Design idea</div>
+    <div class="cell fix">"Start here" Home: form, one practice, say hi</div>
+    <div class="cell fix">A low-stakes weekly prompt with visible replies</div>
+    <div class="cell fix">Email links go straight to the practice</div>
+    <div class="cell fix">Stay logged in; Reset is one tap away</div>
+    <div class="cell fix">"Welcome back, no catching up" card with one thing to try</div>
+  </div>
+</div></div>
+
+<h2>Two ways in</h2>
+<div class="paths">
+  <div class="path"><b>Leisurely</b><span class="step">Open site</span>→<span class="step">Scroll the feed</span>→<span class="step">Try, react or post</span>→<span class="step">"You're caught up"</span></div>
+  <div class="path"><b>Urgent</b><span class="step">Open app</span>→<span class="step">Pick a feeling</span>→<span class="step">Listen (2–3 min)</span></div>
+</div>
+<p class="note">Questions for beta members: What did you do first? When did you last open it, and why? Was there a moment you wanted it but didn't use it?</p>
+</div>
+</body>
+</html>

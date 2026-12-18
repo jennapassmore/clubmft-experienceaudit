@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUB MFT Layout Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e1b18;--cream:#f9f5f2;--blush:#f2e4e4;--pink:#dc3fa0;--red:#e5103b;--plum:#4a1f2d;--line:#e9dfda;--mute:#756b66}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 Poppins,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2,h3,.t{font-family:'Titan One',cursive;font-weight:400;line-height:1.15}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.switch{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;gap:6px;padding:10px 16px;align-items:center;flex-wrap:wrap}
+.switch span{margin-right:auto;font-size:12px;opacity:.7}
+.switch button{padding:6px 14px;border-radius:99px;border:1px solid #ffffff44}
+.switch button[aria-selected=true]{background:#fff;color:var(--ink);font-weight:600}
+.view{display:none}.view.on{display:block}
+.why{max-width:1180px;margin:14px auto 0;padding:0 16px;color:var(--mute);font-size:13px}
+.why b{color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.btn{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:8px 18px;font-weight:600}
+.btn.alt{background:var(--blush);color:var(--ink)}
+.btn.on{background:var(--ink);color:#fff}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.av.b{background:var(--plum)}.av.c{background:var(--red)}.av.d{background:#e0a526}
+.row{display:flex;gap:10px;align-items:center}
+.small{font-size:12px;color:var(--mute)}
+.logo{font-family:'Titan One';font-size:24px;line-height:.9}
+.media{border-radius:14px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;background:radial-gradient(circle at 80% 15%,#dc3fa0aa,transparent 55%),linear-gradient(140deg,#4a1f2d,#a8213f)}
+
+/* A: feed */
+.feed{max-width:1180px;margin:14px auto 40px;padding:0 16px;display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:18px;align-items:start}
+.side{position:sticky;top:70px;display:grid;gap:14px}
+.nav a{display:block;padding:9px 12px;border-radius:12px;font-weight:500}
+.nav a.on{background:var(--blush);font-weight:700}
+.col{display:grid;gap:14px;min-width:0}
+.stories{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+.story{text-align:center;font-size:11px;flex:none;width:70px}
+.ring{width:64px;height:64px;margin:0 auto 4px;border-radius:50%;border:3px solid var(--pink);background:#fff;display:grid;place-items:center;font-size:26px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.react{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.react button{background:var(--cream);border-radius:99px;padding:5px 12px;font-size:12px}
+.react button[aria-pressed=true]{background:var(--blush);color:var(--red);font-weight:700}
+input{font:inherit;width:100%;border:1px solid var(--line);border-radius:99px;padding:9px 16px;background:var(--cream)}
+
+/* B: clubhouse */
+.phonewrap{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;padding:20px 16px 40px}
+.phone{width:375px;max-width:100%;height:740px;border:9px solid var(--ink);border-radius:46px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.screen{flex:1;overflow-y:auto;padding:18px 16px;display:grid;gap:14px;align-content:start}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding:8px 0 12px;text-align:center;font-size:11px}
+.tabs div{color:var(--mute)}.tabs div:first-child{color:var(--red);font-weight:700}.tabs i{display:block;font-style:normal;font-size:19px}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.moods button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 2px;font-size:11px}
+.moods button i{display:block;font-style:normal;font-size:22px}
+.moods button[aria-pressed=true]{border-color:var(--red);background:var(--blush)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:18px;padding:14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;background:var(--blush)}
+.tile h3{font-size:17px}
+.tile.dark{background:var(--ink);color:#fff}.tile.hot{background:var(--pink);color:#fff}.tile.white{background:#fff;border:1px solid var(--line)}
+
+/* C: chat */
+.chat{max-width:1180px;margin:14px auto 40px;display:grid;grid-template-columns:230px minmax(0,1fr) 260px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;min-height:680px}
+.rooms{background:var(--plum);color:#fff;padding:16px 10px}
+.rooms h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin:16px 8px 4px}
+.rooms div.r{padding:6px 10px;border-radius:10px}
+.rooms .r.on{background:#ffffff26;font-weight:700}
+.thread{padding:18px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.msg{display:flex;gap:10px;align-items:flex-start}.msg>div:last-child{min-width:0;flex:1}
+.drop{border-left:4px solid var(--red);background:var(--cream);border-radius:10px;padding:12px;margin-top:6px}
+.shelf{background:var(--cream);padding:16px;display:grid;gap:12px;align-content:start;border-left:1px solid var(--line)}
+
+@media(max-width:900px){
+ .feed,.chat{grid-template-columns:minmax(0,1fr)}
+ .chat{margin:14px 12px}
+ .side{position:static}
+ .feed .left,.rooms{display:none}
+}
+</style>
+</head>
+<body>
+<div class="switch" role="tablist">
+  <span>CLUB MFT layout concepts · member names and posts are made up</span>
+  <button role="tab" data-v="a" aria-selected="true">A · The Feed</button>
+  <button role="tab" data-v="b" aria-selected="false">B · The Clubhouse</button>
+  <button role="tab" data-v="c" aria-selected="false">C · The Group Chat</button>
+</div>
+
+<!-- A -->
+<section class="view on" id="a">
+<p class="why"><b>The Feed:</b> new practices and member posts share one scroll. Familiar, lively, good for browsing. Risk: an endless feed can feel like the apps moms are trying to get a break from, so this one ends with "You're caught up."</p>
+<div class="feed">
+  <aside class="side left">
+    <div class="logo">CLUB<br>MFT</div>
+    <nav class="card nav">
+      <a class="on">🏠 Home</a><a>💬 Messages</a><a>👯 Community</a><a>🔘 Reset Button</a><a>🎧 Soundtrack</a><a>📓 Resources</a><a>🎁 Perks</a>
+    </nav>
+    <button class="btn">🔘 I need a reset</button>
+  </aside>
+  <main class="col">
+    <div class="stories">
+      <div class="story"><div class="ring">💃</div>Move</div><div class="story"><div class="ring">🔥</div>Feel</div><div class="story"><div class="ring">🎈</div>Play</div><div class="story"><div class="ring">💡</div>Learn</div><div class="story"><div class="ring">🤝</div>Together</div><div class="story"><div class="ring">🌱</div>Rooting</div>
+    </div>
+    <div class="card row"><div class="av">J</div><input placeholder="What's one small root you chose today?" aria-label="New post"></div>
+    <article class="card">
+      <span class="tag">Today · Thu Dec 3 · Move</span>
+      <div class="media" style="margin:8px 0"><h2>▶ Get Grounded with MB</h2><div>Rooting practice</div></div>
+      <div class="react"><button>❤️ Needed this</button><button>🌱 Did it</button><button>🔖 Save</button></div>
+    </article>
+    <article class="card">
+      <div class="row"><div class="av b">E</div><div><b>Elizabeth</b><div class="small">Pinned · Welcome, beta members</div></div></div>
+      <p style="margin-top:10px">Use the club as much or as little as feels doable, then tell us what's working and what isn't.</p>
+      <div class="react"><button>🤘 Rock on</button><button>📝 Share feedback</button></div>
+    </article>
+    <article class="card" style="background:var(--blush)">
+      <span class="tag">Conversation card · Week 1</span>
+      <h2 style="margin:8px 0">This week's question goes here</h2>
+      <input placeholder="My answer…" aria-label="Answer">
+    </article>
+    <article class="card">
+      <div class="row"><div class="av c">T</div><div><b>Sample Member</b><div class="small">Toddler Years · 2h · Just venting</div></div></div>
+      <p style="margin-top:10px">Hid in the pantry and did the 4-6 breath. Ate three crackers. Counting it.</p>
+      <div class="react"><button>🫶 Same</button><button>👏 Go you</button><button>💬 4 replies</button></div>
+    </article>
+    <article class="card row">
+      <div class="av d">10</div><div style="flex:1"><b>10 Minutes Today</b><div class="small">Someone has ten minutes free. Practice together?</div></div><button class="btn alt">I'm in</button>
+    </article>
+    <p class="small" style="text-align:center">🌱 You're caught up. Go be a person.</p>
+  </main>
+  <aside class="side">
+    <div class="card"><span class="tag">Wednesdays · 7:30pm MT</span><h3>Club Night</h3><p class="small">The Mom Rage Jam</p><button class="btn" style="margin-top:8px">Join live</button></div>
+    <div class="card"><span class="tag">Coming up</span><p><b>Dec 14</b> · My Smart Friend: Ann Odom<br><b>Dec 30</b> · Monthly Breakdown<br><b>Jan 14</b> · Launch Party, Denver</p></div>
+    <div class="card"><span class="tag">December soundtrack</span><h3>🎧 Rooting</h3><p class="small">Jazz, soul, hip-hop and deep cuts</p></div>
+  </aside>
+</div>
+</section>
+
+<!-- B -->
+<section class="view" id="b">
+<p class="why"><b>The Clubhouse:</b> a phone app that starts by asking how you are, then offers one thing. Calmest and most doable; community sits one tap away. Try the moods on the first screen.</p>
+<div class="phonewrap">
+  <div class="phone">
+    <div class="screen">
+      <div class="row"><div class="logo" style="margin-right:auto">CLUB MFT</div><div class="av">J</div></div>
+      <h2>Hey Jenna.<br>How's it going in there?</h2>
+      <div class="moods">
+        <button data-m="boil"><i>🌋</i>Boiling over</button><button data-m="flood"><i>🌊</i>Flooded</button><button data-m="fray"><i>🧶</i>Frayed</button><button data-m="sim" aria-pressed="true"><i>♨️</i>Simmering</button>
+      </div>
+      <div class="media" aria-live="polite"><div class="small" style="color:#fff">Try this · 2–3 min</div><h2 id="skill">Guilt · Check the Facts</h2><div id="list">Pair it with: Confidence Boost</div></div>
+      <div class="bento">
+        <div class="tile white"><span class="tag">Today</span><h3>Get Grounded with MB</h3></div>
+        <div class="tile dark"><span class="tag" style="color:#f7a8d4">Wed 7:30 MT</span><h3>Club Night 🔊</h3></div>
+        <div class="tile hot"><span>Playlist</span><h3>Rooting</h3></div>
+        <div class="tile"><span class="tag">Printable</span><h3>Feelin' Journal</h3></div>
+      </div>
+    </div>
+    <div class="tabs"><div><i>🏠</i>Today</div><div><i>🧭</i>Explore</div><div><i>🔘</i>Reset</div><div><i>💬</i>Chat</div><div><i>🙋</i>Me</div></div>
+  </div>
+  <div class="phone">
+    <div class="screen">
+      <h2>Explore</h2>
+      <div class="chips"><button aria-pressed="true">All</button><button>Move</button><button>Feel</button><button>Play</button><button>Learn</button><button>Together</button></div>
+      <div class="media"><span>Start here</span><h2>You're In</h2><div>Elizabeth · about 4 min</div></div>
+      <div class="bento">
+        <div class="tile"><span class="tag">Feel</span><h3>Your First Exhale</h3></div>
+        <div class="tile white"><span class="tag">Feel</span><h3>Monthly Teaching</h3></div>
+        <div class="tile white"><span class="tag">Reset</span><h3>Brain Dump</h3></div>
+        <div class="tile"><span class="tag">Reset</span><h3>Squeeze &amp; Release</h3></div>
+        <div class="tile white"><span class="tag">Start here</span><h3>Meet the Faculty</h3></div>
+        <div class="tile dark"><span>Members</span><h3>Perks 🎁</h3></div>
+      </div>
+    </div>
+    <div class="tabs"><div><i>🏠</i>Today</div><div><i>🧭</i>Explore</div><div><i>🔘</i>Reset</div><div><i>💬</i>Chat</div><div><i>🙋</i>Me</div></div>
+  </div>
+</div>
+</section>
+
+<!-- C -->
+<section class="view" id="c">
+<p class="why"><b>The Group Chat:</b> the community is the home page and content drops into the conversation. Most social. Risk: it feels empty until enough members are posting.</p>
+<div class="chat">
+  <nav class="rooms">
+    <div class="logo" style="padding:0 8px">CLUB MFT</div>
+    <h4>The club</h4><div class="r on"># club-mft-chat</div><div class="r"># 10-minutes-today</div>
+    <h4>My season</h4><div class="r"># toddler-years</div><div class="r"># big-kids</div>
+    <h4>Local</h4><div class="r"># denver-front-range</div><div class="r"># sf-bay-area</div>
+    <h4>Library</h4><div class="r">🔘 Reset Button</div><div class="r">🎧 Soundtrack</div><div class="r">📓 Rooting kit</div>
+  </nav>
+  <main class="thread">
+    <h2># club-mft-chat</h2>
+    <div class="msg"><div class="av b">E</div><div><b>Elizabeth</b> <span class="small">host</span><br>Week 1 is open: <i>Arrive</i>. Here's today's practice.
+      <div class="drop"><span class="tag">Move</span><h3>Get Grounded with MB</h3><button class="btn" style="margin-top:8px">▶ Start</button></div>
+      <div class="react"><button>🌱 7</button><button>❤️ 3</button></div></div></div>
+    <div class="msg"><div class="av c">T</div><div><b>Sample Member</b><br>Did it in my parked car. Highly recommend the parked car.<div class="react"><button>😂 5</button></div></div></div>
+    <div class="msg"><div class="av d">R</div><div><b>Another Sample</b><br>Anyone have ten minutes after bedtime tonight?<div class="react"><button>🙋 I do</button></div></div></div>
+    <div class="msg"><div class="av">★</div><div><b>Club Night reminder</b><br><div class="drop"><b>Wednesday 7:30pm MT</b> · The Mom Rage Jam<br><button class="btn alt" style="margin-top:8px">RSVP</button></div></div></div>
+    <input style="margin-top:auto" placeholder="Say what you need: just venting, or has anyone been through this?" aria-label="Message">
+  </main>
+  <aside class="shelf">
+    <h3>This week</h3>
+    <div class="card"><span class="tag">Fri</span><br>Reset Button 101</div>
+    <div class="card"><span class="tag">Sat</span><br>December Rooting playlist</div>
+    <div class="card"><span class="tag">Sun</span><br>Your First Exhale</div>
+    <button class="btn">🔘 I need a reset</button>
+    <p class="small">What's said here stays here.</p>
+  </aside>
+</div>
+</section>
+
+<script>
+const $$=s=>[...document.querySelectorAll(s)];
+$$('.switch button').forEach(b=>b.onclick=()=>{
+  $$('.switch button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+  scrollTo(0,0);
+});
+$$('.react button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+const press=(group,b)=>group.forEach(x=>x.setAttribute('aria-pressed',x===b));
+$$('.chips button').forEach(b=>b.onclick=()=>press($$('.chips button'),b));
+const moods={boil:['Rage · Cold Reset','Anger Shift'],flood:['Dread · The 4-6 Breath','Anxiety Shift'],fray:['Touched out · Palm Press','Calm TF Down'],sim:['Guilt · Check the Facts','Confidence Boost']};
+$$('.moods button').forEach(b=>b.onclick=()=>{
+  press($$('.moods button'),b);
+  const [s,l]=moods[b.dataset.m];
+  document.getElementById('skill').textContent=s;
+  document.getElementById('list').textContent='Pair it with: '+l;
+});
+</script>
+</body>
+</html>
