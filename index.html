@@ -3,14 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MX Design Sprint · CLUB MFT</title>
-<meta property="og:type" content="website">
-<meta property="og:title" content="MX Design Sprint · Club MFT x Jenna Passmore">
-<meta property="og:description" content="Our working session on December 22, 2026: the sitemap, wireframes and UI, in order.">
-<meta property="og:image" content="https://jennapassmore.github.io/clubmft-mxsprint/img/social-preview.png">
-<meta property="og:url" content="https://jennapassmore.github.io/clubmft-mxsprint/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jennapassmore.github.io/clubmft-mxsprint/img/social-preview.png">
+<title>CLUB MFT Member Experience Proposal</title>
 <style>
 :root{--ink:#222;--mute:#6a6460;--line:#ddd5cf;--bg:#faf7f4;--card:#fff;--accent:#c8102e;--soft:#f1e9e4}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,86 +11,99 @@ html{scroll-behavior:smooth}
 body{font:16px/1.55 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:inherit}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 20px}
+header{padding:56px 0 28px}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:10px 0 14px;max-width:15em}
 .lede{font-size:18px;color:var(--mute);max-width:36em}
 .quiet{margin-top:14px;font-size:13px;color:var(--mute)}
-h2{font-size:24px;margin:56px 0 6px}
-.sectionlede{color:var(--mute);margin-bottom:18px;max-width:40em}
+h2{font-size:22px;margin:52px 0 6px}
+.sectionlede{color:var(--mute);margin-bottom:18px;max-width:38em}
 .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:9px 20px}
 .btn.alt{background:var(--soft);color:var(--ink)}
-.box,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.box h3,.card h3{font-size:19px;margin-bottom:8px}
+
+/* summary */
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+.summary .box{border-top:3px solid var(--ink)}
+.summary .box:last-child{border-top-color:var(--accent)}
+.label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box h3{font-size:18px;margin-bottom:8px}
 .box ul{padding-left:18px;color:var(--mute);font-size:15px}.box li{margin-bottom:6px}
 .box li b{color:var(--ink)}
-.label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.small{font-size:13px;color:var(--mute)}
-.quote{font-size:17px;line-height:1.4}.quote span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.quote{font-size:17px;color:var(--ink);line-height:1.4}
+.quote span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.jump{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
 
-/* toc */
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.toc a{font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px}
-.toc a:hover{background:var(--soft)}
-
-/* three-step path */
-.path{list-style:none;counter-reset:s;display:grid;gap:0;margin-top:8px}
-.path>li{position:relative;counter-increment:s;padding:0 0 22px 60px}
-.path>li::before{content:counter(s);position:absolute;left:0;top:20px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:grid;place-items:center;z-index:1}
-.path>li::after{content:"";position:absolute;left:17px;top:58px;bottom:-22px;width:2px;background:var(--ink);opacity:.25}
-.path>li.brk{counter-increment:none;padding:2px 0 14px 60px}.path>li.brk::before{content:"";width:14px;height:14px;left:11px;top:5px;background:#bbb}.path>li.brk::after{top:19px;bottom:-14px}.path>li.brk p{padding-top:1px}
-.path>li:last-child{padding-bottom:0}.path>li:last-child::after{display:none}
-.card{display:flex;flex-direction:column;gap:12px}
+/* connected walkthrough */
+.steps{list-style:none;counter-reset:step;margin-top:8px}
+.steps>li{position:relative;counter-increment:step;padding:0 0 24px 60px}
+.steps>li::before{content:counter(step);position:absolute;left:0;top:20px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:grid;place-items:center;z-index:1}
+.steps>li::after{content:"";position:absolute;left:17px;top:58px;bottom:-22px;width:2px;background:var(--ink);opacity:.25}
+.steps>li:last-child{padding-bottom:0}
+.steps>li:last-child::after{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:19px}
 .card p{color:var(--mute);font-size:15px}
-.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:2px 10px;background:var(--ink);color:#fff}
-.tag.new{background:var(--accent)}
-.card .btn{align-self:flex-start}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:2px 10px;background:var(--ink);color:#fff}
+.time{font-size:13px;color:var(--mute);font-weight:700}
 .try{font-size:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
 .try b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.card .btn{align-self:flex-start}
+.shots{display:grid;gap:12px}
+.shots.three{grid-template-columns:repeat(3,1fr)}
+.shots.two{grid-template-columns:repeat(2,minmax(0,220px))}
+.shot{display:block;text-decoration:none}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;transition:box-shadow .15s}
+.shot:hover img{box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.shot span{display:block;margin-top:6px;font-size:13px;color:var(--mute);text-align:center}
 
-/* strategy */
+/* how might we and principles */
+.hmw{list-style:none;counter-reset:q;display:grid;gap:10px}
+.hmw li{counter-increment:q;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 58px;position:relative;font-size:18px;line-height:1.4}
+.hmw li::before{content:counter(q);position:absolute;left:18px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.hmw li span{font-weight:700;color:var(--accent)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.principles .box p{color:var(--mute);font-size:15px}
+.principles .see{margin-top:10px;font-size:13px;color:var(--ink);background:var(--bg);border-radius:8px;padding:8px 10px}
+.hmw li{font-size:18px;padding-left:20px}
+.hmw li::before{display:none}
+.beats.top{margin:-8px 0 8px}
+.pull{margin-top:8px;font-size:12px;color:var(--ink);border-left:3px solid var(--accent);padding-left:8px}
+.beats.top .beat{background:var(--card);border:1px solid var(--line);padding:16px}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;font-size:15px;font-weight:400}
+.beat{background:var(--bg);border-radius:10px;padding:14px}
+.beatlabel{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.beat h4{font-size:16px;margin-bottom:6px}
+.beat p{color:var(--mute);font-size:14px;line-height:1.45}
+.beat .see{margin-top:8px;font-size:12px;color:var(--ink)}
 .hmwbig{font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:700;margin:6px 0 22px;padding:18px 22px;border-left:5px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0}
 .hmwbig span{color:var(--accent)}
-.beat h4{font-size:17px;margin-bottom:6px}
-.beat p{color:var(--mute);font-size:15px}
-.pull{margin-top:10px;font-size:13px;color:var(--ink);border-left:3px solid var(--accent);padding-left:8px}
-
-/* menu compare */
-.menus{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chips span{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;background:var(--bg)}
-.chips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chips span.new{background:#ffd9eb;border-color:#e6a5c9}
-
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.stack{display:grid;gap:20px}
+.subhead{font-size:18px;margin:36px 0 6px}
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 22px}
+.compare figure{display:flex;flex-direction:column;gap:8px}
+.compare figcaption{font-size:14px}
+.compare .frame{height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.compare .frame img{display:block;width:100%;height:auto}
+.compare .shot img{height:420px;object-fit:cover;object-position:top}
+.small{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:var(--soft)}
 tr:last-child td{border-bottom:0}
-@media print{.toc,.shot,.btn,.btns{display:none}}
+td:first-child{font-weight:700;width:22%}
 
-td:first-child{font-weight:700;width:20%}
-.legend{display:flex;gap:18px;font-size:13px;color:var(--mute);margin-bottom:10px;flex-wrap:wrap}
-.legend i{display:inline-block;width:18px;height:12px;border:1.5px solid #444;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.shots{display:grid;gap:12px}
-.shots.three{grid-template-columns:repeat(3,1fr)}
-.shots.four{grid-template-columns:repeat(4,1fr)}
-.shots.two{grid-template-columns:repeat(2,1fr)}
-.shot{display:block;text-decoration:none}
-.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;transition:box-shadow .15s;background:#fff}
-.shot:hover img{box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.shot span{display:block;margin-top:6px;font-size:13px;color:var(--mute);text-align:center}
-.shot.crop img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
-.shot.phone img{aspect-ratio:560/900;object-fit:cover;object-position:top}
-.pair{display:grid;grid-template-columns:3fr 1fr;gap:12px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 footer{margin:56px 0 40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:800px){
-  .two,.three,.menus,.pair{grid-template-columns:1fr}
-  .shots.three,.shots.four{grid-template-columns:1fr 1fr}
+  .summary,.two,.shots.three,.compare,.principles,.beats{grid-template-columns:1fr}
+  .shots.two{grid-template-columns:1fr 1fr}
   header{padding-top:36px}
-  .path>li{padding-left:46px}.path>li::before{width:30px;height:30px}.path>li::after{left:14px}
+  .steps>li{padding-left:46px}
+  .steps>li::before{width:30px;height:30px}
+  .steps>li::after{left:14px}
   td:first-child{width:auto}
 }
 </style>
@@ -106,228 +112,156 @@ footer{margin:56px 0 40px;padding-top:20px;border-top:1px solid var(--line);colo
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">Club MFT x Jenna Passmore · December 22, 2026</div>
-  <h1>MX Design Sprint</h1>
-  <p class="lede">Our working session, in order. The goal: agree on how a member moves through CLUB MFT, so we can test it with real members.</p>
-  <p class="quiet">Draft for discussion. Made-up names and posts, nothing tested with members yet. Please keep this between us.</p>
-  <nav class="toc" aria-label="On this page">
-    <a href="#start">The day, in order</a>
-    <a href="#background">Appendix</a>
-  </nav>
+  <div class="eyebrow">Club MFT x Jenna Passmore · December 18, 2026</div>
+  <h1>CLUB MFT Member Experience Proposal</h1>
+  <p class="lede">Making CLUB MFT feel like a place, not a website</p>
+  <p class="quiet">Draft for discussion. Made-up names, nothing tested with members yet. Please keep this between us.</p>
+
 </header>
 
-<h2 id="start" style="margin-top:8px">The day, in order</h2>
-<p class="sectionlede">9:30 am to 1:30 pm, with two 15-minute breaks. This is the same order as the run of show in the Google Doc.</p>
-<div class="two" style="margin-bottom:26px">
+<h2 id="overview" style="margin-top:8px">Overview</h2>
+<p class="sectionlede">Your beta members say it's too much, too fast, and hard on a phone.</p>
+<div class="summary">
   <div class="box">
-    <div class="label">Goal for the day</div>
-    <ul>
-      <li>Agree how a member moves through CLUB MFT: first visit, regular visit, hard day.</li>
-      <li>Leave with a punchlist of updates: P0s before launch, and a plan for P1s and P2s.</li>
-      <li>If there is time, a quick reaction to the UI. It is not a P0 for launch.</li>
-    </ul>
-  </div>
-  <div class="box">
-    <div class="label">How we'll work</div>
-    <p class="small" style="margin-bottom:10px">Three scenarios all morning: first visit (a new member's first login), regular visit (a member on a normal day) and hard day (a member who needs Reset). While we are looking, we only look. Once we agree the five sections, the wireframes can reopen them only if a screen really does not work.</p>
-    <a class="btn" href="https://docs.google.com/document/d/1rVecG7tykBnjrMvV6ulkSbF1aUx-59WohmG8ee6ya9I/edit" target="_blank" rel="noopener">Open the Tuesday plan (Google Doc)</a>
-  </div>
-</div>
-
-<ol class="path">
-  <li>
-    <article class="card">
-      <span class="tag">9:30 am · Open · All</span>
-      <h3>What we want out of today</h3>
-      <p>Read the goal above together and agree on it. Five minutes.</p>
-    </article>
-  </li>
-  <li>
-    <article class="card">
-      <span class="tag">9:35 am · Look, part 1 · Elizabeth and Sarah drive</span>
-      <h3>Today's site</h3>
-      <p>Click through the live site in the three scenarios. Looking only, no fixes. We leave with a shared picture of today's site. About 25 minutes.</p>
-      <div class="pair" style="grid-template-columns:repeat(2,minmax(0,1fr));align-items:start">
-        <a class="shot" href="img/live-home.jpg" target="_blank" rel="noopener"><img src="img/live-home.jpg" alt="Home on the live site today: a welcome banner, a long note to beta members, the five strands, this week, a calendar, a monthly theme, resources, recently added classes, community and account" loading="lazy" style="aspect-ratio:569/900;object-fit:cover;object-position:top"><span>v1 of the live site</span></a>
-        <a class="shot" href="img/live-home-1221.jpg" target="_blank" rel="noopener"><img src="img/live-home-1221.jpg" alt="Home on the live site as of December 21, 2026" loading="lazy" style="aspect-ratio:569/900;object-fit:cover;object-position:top"><span>Live site as of 12/21/26</span></a>
-      </div>
-      <a class="btn alt" href="club-mft-week-module.html" target="_blank" rel="noopener" style="align-self:flex-start">See the week module, before and after</a>
-    </article>
-  </li>
-  <li>
-    <article class="card">
-      <span class="tag">10:00 am · Look, part 2 · Jenna drives</span>
-      <h3>The v2 wireframes</h3>
-      <p>The same three scenarios on the proposed structure: the website and a phone-sized companion app. They're grayscale on purpose, so we talk about structure and not colors. Looking only, no changes. About 25 minutes.</p>
-      <div class="pair">
-        <a class="shot" href="club-mft-site-lofi-v2.html" target="_blank" rel="noopener"><img src="img/site-home.jpg" alt="Site wireframe: Home with this week's practice, a note from Elizabeth and Sarah, and this month's theme" loading="lazy"><span>Site</span></a>
-        <a class="shot" href="club-mft-app-lofi-v2.html" target="_blank" rel="noopener"><img src="img/app-today.jpg" alt="App wireframe: Today screen with this week's practice" loading="lazy"><span>App</span></a>
-      </div>
-      <div class="btns">
-        <a class="btn" href="club-mft-site-lofi-v2.html" target="_blank" rel="noopener">Site wireframe v2</a>
-        <a class="btn alt" href="club-mft-app-lofi-v2.html" target="_blank" rel="noopener">App wireframe v2</a>
-      </div>
-    </article>
-  </li>
-  <li>
-    <article class="card">
-      <span class="tag">10:25 am · Structure · All</span>
-      <h3>Simplify the sitemap</h3>
-      <p>Today's site next to the proposal, now that we have seen the screens. On the right, the same pages reorganized into Practice, Connect, Gather, Reset and Your menu. White boxes are on the site today. Pink boxes are new ideas. About 30 minutes.</p>
-      <div class="shots two">
-        <a class="shot crop" href="club-mft-live-sitemap.html" target="_blank" rel="noopener"><img src="img/sitemap-live.jpg" alt="Sitemap of today's member area" loading="lazy"><span>Today's member area</span></a>
-        <a class="shot crop" href="club-mft-sitemap-v2.html" target="_blank" rel="noopener"><img src="img/sitemap-v2.jpg" alt="Proposed sitemap v2: Practice, Connect, Gather, Reset, Your menu and Join and sign in, with new ideas tinted pink" loading="lazy"><span>Proposed, with new ideas in pink</span></a>
-      </div>
-      <div class="try"><b>To discuss</b>Do the new names make sense? Which of the pink ideas should stay, and which should go? We leave with section names agreed and a list of anything wrong or missing. The maps are wide, so scroll sideways.</div>
-      <div class="btns">
-        <a class="btn alt" href="club-mft-live-sitemap.html" target="_blank" rel="noopener">Open today's sitemap</a>
-        <a class="btn" href="club-mft-sitemap-v2.html" target="_blank" rel="noopener">Open the proposed sitemap</a>
-      </div>
-    </article>
-  </li>
-  <li class="brk"><p class="small"><b>10:55 am · Break</b> · 15 minutes</p></li>
-  <li>
-    <article class="card">
-      <span class="tag">11:10 am · Fix the screens · Jenna drives, all react</span>
-      <h3>Adjust the wireframes</h3>
-      <p>Click through Home, Practice, Connect, Gather and Reset on the site, then the app. Jenna makes changes on the fly. About 85 minutes.</p>
-      <div class="shots three">
-        <a class="shot crop" href="club-mft-site-lofi-v2.html" target="_blank" rel="noopener"><img src="img/site-first-visit.jpg" alt="Home for a new member: three small steps" loading="lazy"><span>Home · first visit</span></a>
-        <a class="shot crop" href="club-mft-site-lofi-v2.html#library" target="_blank" rel="noopener"><img src="img/site-practice.jpg" alt="Practice home with the five strands as buttons" loading="lazy"><span>Practice home</span></a>
-        <a class="shot crop" href="club-mft-site-lofi-v2.html#reset" target="_blank" rel="noopener"><img src="img/site-reset.jpg" alt="Reset with a 1 to 10 drag slider and matching practices" loading="lazy"><span>Reset slider</span></a>
-      </div>
-      <div class="try"><b>To discuss</b>Is the new Home the right amount, or too little? Should Reset stay its own tab? What would we move, cut or add? We leave with changes to Home and Reset.</div>
-      <div class="try"><b>Try this</b>Switch Home between First visit, Regular and Returning. Switch Member to Visitor to see the sign-up pages. Press "Outline what's new" to circle what's new in v2. In the app, use the top bar to see first-visit and returning screens.</div>
-      <div class="btns">
-        <a class="btn" href="club-mft-site-lofi-v2.html" target="_blank" rel="noopener">Click through the site</a>
-        <a class="btn alt" href="club-mft-app-lofi-v2.html" target="_blank" rel="noopener">Click through the app</a>
-      </div>
-    </article>
-  </li>
-  <li class="brk"><p class="small"><b>12:35 pm · Break</b> · 15 minutes</p></li>
-  <li>
-    <article class="card">
-      <span class="tag">12:50 pm · UI gut check · All</span>
-      <h3>Does it feel like CLUB MFT?</h3>
-      <p>The same screens with color, type and sticker art: one kit in two moods, Nap time and Bedtime. Today we only need a reaction to the Nap time look. About 15 minutes.</p>
-      <a class="shot crop" href="ui/ui-kit-recommendation.html" target="_blank" rel="noopener"><img src="img/ui-kit.jpg" alt="UI kit proposal: the Home screen in Nap time, with the week carousel, stickers in the left rail and a Club Night card" loading="lazy"><span>UI recommendation, click to open</span></a>
-      <div class="try"><b>To discuss</b>Does the Nap time look feel like CLUB MFT? Bedtime and the headline serif can wait for another day.</div>
-      <a class="btn" href="ui/ui-kit-recommendation.html" target="_blank" rel="noopener">Open the UI recommendation</a>
-    </article>
-  </li>
-  <li>
-    <article class="card">
-      <span class="tag">1:05 pm · Close · All</span>
-      <h3>Decisions and next steps</h3>
-      <p>Read back the decisions, agree how we test the structure with members, and name who does what next. We fill in the decisions log in the Google Doc. About 25 minutes, ending at 1:30 pm.</p>
-      <a class="btn" href="https://docs.google.com/document/d/1rVecG7tykBnjrMvV6ulkSbF1aUx-59WohmG8ee6ya9I/edit" target="_blank" rel="noopener">Open the decisions log (Google Doc)</a>
-    </article>
-  </li>
-</ol>
-
-<h2 id="background">Appendix</h2>
-<p class="sectionlede">For reference. We don't need any of this during the day.</p>
-
-<h2 id="strategy" style="font-size:20px;margin-top:34px">The strategy in a nutshell</h2>
-<p class="sectionlede">Carried over from the first proposal. Nothing here has changed, and the v2 pages are built on it.</p>
-<div class="two" style="margin-bottom:22px">
-  <div class="box">
-    <div class="label">What we heard</div>
+    <div class="label">What you told me</div>
     <p class="quote">"Too much, too fast."<span>Members want to know what to do today without thinking about it.</span></p>
     <p class="quote" style="margin-top:12px">"Hard to use on a phone."<span>Navigation, logins and getting back home have all come up.</span></p>
   </div>
   <div class="box">
-    <div class="label">What we need to decide</div>
+    <div class="label">What I need from you</div>
     <ul>
-      <li>Do the new names make sense? Practice, Connect, Gather, Reset.</li>
-      <li>Is the new Home the right amount, or too little?</li>
-      <li>Which of the pink ideas should stay, and which should go?</li>
+      <li>Does "one thing for today" feel right, or too little?</li>
+      <li>Do Practice, Connect and Gather make sense on their own?</li>
+      <li>After how long away should we say "welcome back"?</li>
     </ul>
-    <p style="margin-top:10px"><a href="https://docs.google.com/document/d/1rVecG7tykBnjrMvV6ulkSbF1aUx-59WohmG8ee6ya9I/edit" target="_blank" rel="noopener" class="btn alt">All the questions, in the Google Doc</a></p>
+    <div class="jump"><a href="#questions" class="btn alt">All my questions</a></div>
   </div>
 </div>
-<div class="hmwbig"><span>How might we</span> make CLUB MFT feel like a place where a mom belongs exactly as she is today?</div>
-<div class="three">
-  <div class="box beat"><h4>Moms are the front door</h4><p>Lead with people, not content.</p><p class="pull"><b>You'll see it:</b> a "Your community" module on Home, and Connect as its own section.</p></div>
-  <div class="box beat"><h4>Every stage is welcome</h4><p>Matrescence doesn't end after year one. Steady or frayed, she's in the right place.</p><p class="pull"><b>You'll see it:</b> a Reset slider that starts at "pretty steady," and a first visit with no setup to finish.</p></div>
-  <div class="box beat"><h4>Meet her where she is today</h4><p>She's likely on her phone. No streaks, no catching up, no guilt. One thing, sized to today.</p><p class="pull"><b>You'll see it:</b> a week you view one day at a time, "nothing to catch up on," and a companion app.</p></div>
-</div>
+<p class="jump">Short on time? Skip to <a href="#concepts"><b>the concepts</b></a> and look at the pictures. That's the whole idea in two minutes.</p>
 
-<h2 id="changes" style="font-size:20px;margin-top:40px">What would change</h2>
-<p class="sectionlede">Today's member menu next to the proposed one.</p>
-<div class="menus">
-  <div class="box">
-    <div class="label">Today · 12 links</div>
-    <div class="chips"><span>CLUB MFT Home</span><span>My Profile</span><span>Join Live</span><span>Events Calendar</span><span>Your Welcome Form</span><span>Your Guidebook</span><span>Messages</span><span>Community</span><span>The Reset Button</span><span>The Soundtrack</span><span>Resources</span><span>Perks</span></div>
-    <p class="small" style="margin-top:12px">Messages and Community are separate. Reset is a course inside the strands.</p>
-  </div>
-  <div class="box">
-    <div class="label">Proposed · 5 tabs and a menu</div>
-    <div class="chips"><span class="on">Home</span><span class="on">Practice</span><span class="on">Connect</span><span class="on">Gather</span><span class="on">Reset</span></div>
-    <div class="chips"><span>Your menu (the J):</span><span>My Profile</span><span class="new">Account &amp; subscription</span><span class="new">Saved</span><span>Perks</span><span>Welcome form</span><span>Feedback</span></div>
-    <p class="small" style="margin-top:12px">Everything in the member area still has a home. Pink chips are new.</p>
-  </div>
+
+
+<h2>What would change</h2>
+<p class="sectionlede">Today's member area, side by side with the proposal.</p>
+<div class="hmwbig"><span>How might we</span> make CLUB MFT feel like a place where a mom belongs exactly as she is today?</div>
+<div class="beats top">
+  <div class="beat"><h4>Moms are the front door</h4><p>Lead with people, not content.</p><p class="see"><b>You'll see it:</b> a Home feed, and Connect as its own section.</p><p class="pull"><b>Today's site:</b> the community sits near the bottom of Home, and for a beta member it reads "No updates yet."</p></div>
+  <div class="beat"><h4>Every stage is welcome</h4><p>Matrescence doesn't end after year one. Steady or frayed, she's in the right place.</p><p class="see"><b>You'll see it:</b> a "how are you?" check-in that includes "frayed," and a first visit with no setup to finish.</p><p class="pull"><b>Today's site:</b> one Home for everyone, whether she joined today or a year ago, with five strands to choose from.</p></div>
+  <div class="beat"><h4>Meet her where she is today</h4><p>She's likely on her phone. No streaks, no catching up, no guilt. One thing, sized to today.</p><p class="see"><b>You'll see it:</b> "No catching up needed," one reset matched to her mood, and a companion app built for one thumb.</p><p class="pull"><b>Today's site:</b> a full week of practices, day by day, plus a "Resume" button.</p></div>
+</div>
+<div style="height:22px"></div>
+<div class="compare">
+  <figure>
+    <figcaption><b>Today</b> · one long scroll. Scroll the picture to see it all.</figcaption>
+    <div class="frame" tabindex="0" aria-label="Screenshot of today's member Home page, scrollable"><img src="img/today-home.jpg" alt="Screenshot of today's CLUB MFT member Home: a welcome banner, a letter from the founders, five strands, this week's schedule, a monthly theme, resources, recent classes and a community section" loading="lazy"></div>
+    <p class="small">Live site, Dec 2</p>
+  </figure>
+  <figure>
+    <figcaption><b>Proposed</b> · one thing for today, then a feed.</figcaption>
+    <a class="shot" href="club-mft-site-lofi.html" target="_blank" rel="noopener"><img src="img/site-home.jpg" alt="Wireframe of the proposed Home: a short menu, today's practice, a post box and the feed" loading="lazy"></a>
+    <p class="small">Wireframe, click to open</p>
+  </figure>
 </div>
 
 <table>
   <tr><th></th><th>Today</th><th>Proposed</th></tr>
-  <tr><td>Home</td><td>The week, a monthly theme, five strands and new classes, all at once</td><td>Leads with this week, one day at a time. Then a note from you, this month's theme, and a peek at the community</td></tr>
-  <tr><td>Practice</td><td>Strands, the Soundtrack and Resources are separate pages in the menu</td><td>One Practice section. Its first page holds the five strands and what's new, and Soundtrack and Resources sit next to it</td></tr>
-  <tr><td>Connect</td><td>Messages and Community are separate links</td><td>One section with chat, groups, members and the activity feed</td></tr>
-  <tr><td>Gather</td><td>Join Live and Events Calendar</td><td>Same, plus a month calendar view and Remind me on events</td></tr>
-  <tr><td>Reset</td><td>A course among the strands</td><td>Its own tab. Drag a slider from 1 to 10 and get matching practices</td></tr>
-  <tr><td>Phone</td><td>The full site</td><td>A companion app with a bottom tab bar, built for one thumb</td></tr>
+  <tr><td>Home</td><td>Shows the week, the theme, five strands and new classes all at once</td><td>Leads with one thing for today, then a feed of notes and posts</td></tr>
+  <tr><td>Menu</td><td>Nine links, with Messages and Community separate and Reset listed twice</td><td>Four sections plus one reset button</td></tr>
+  <tr><td>New member</td><td>Lands on the same Home as everyone</td><td>Three small steps: welcome form, one practice, say hi</td></tr>
+  <tr><td>Coming back</td><td>Same Home, so it can feel like catching up</td><td>"No catching up needed," with one thing to try</td></tr>
+  <tr><td>On a phone</td><td>The full site</td><td>A companion app built around Reset, with a bottom tab bar</td></tr>
 </table>
 
-<h3 style="font-size:18px;margin:34px 0 8px">The new ideas, in plain words</h3>
-<div class="legend"><span><i style="background:#fff"></i>On the live site today</span><span><i style="background:#ffd9eb"></i>New in this proposal</span></div>
+<h2 id="concepts">Try the concepts</h2>
+<p class="sectionlede">Two clickable wireframes. Each opens in a new tab.</p>
+<div class="stack">
+<article class="card">
+      <div class="meta"><span class="tag">Click through</span></div>
+      <h3>What the site could look like</h3>
+      <p>The member site rebuilt as a feed, with four sections: Home, Practice, Connect and Gather, plus a reset button. Three versions of Home, depending on who's visiting:</p>
+      <div class="shots three">
+        <a class="shot" href="club-mft-site-lofi.html" target="_blank" rel="noopener"><img src="img/site-first-visit.jpg" alt="Wireframe of Home for a new member: three small steps, welcome form, one practice, say hi" loading="lazy"><span>First visit</span></a>
+        <a class="shot" href="club-mft-site-lofi.html" target="_blank" rel="noopener"><img src="img/site-home.jpg" alt="Wireframe of Home as a feed, with today's practice, a post box and posts from moms" loading="lazy"><span>Regular</span></a>
+        <a class="shot" href="club-mft-site-lofi.html" target="_blank" rel="noopener"><img src="img/site-returning.jpg" alt="Wireframe of Home for a returning member: No catching up needed, with one thing to try" loading="lazy"><span>Returning</span></a>
+      </div>
+      <div class="try"><b>Try this</b>Use the black bar at the top to switch Home between the three versions. Post something with "Just venting" and a content note. Open the profile circle for Perks and Saved.</div>
+      <a class="btn" href="club-mft-site-lofi.html" target="_blank" rel="noopener">Click through the site</a>
+    </article>
+<article class="card">
+      <div class="meta"><span class="tag">Click through</span></div>
+      <h3>What the app could look like</h3>
+      <p>A phone-sized version for quick moments, built around Reset. It leaves out the full library, perks and billing. Crisis resources are pinned in the chat, as on the live site.</p>
+      <div class="shots two">
+        <a class="shot" href="club-mft-app-lofi.html" target="_blank" rel="noopener"><img src="img/app-today.jpg" alt="Wireframe of the app's Today screen: pick how you're feeling and get one reset to try" loading="lazy"><span>Today</span></a>
+        <a class="shot" href="club-mft-app-lofi.html" target="_blank" rel="noopener"><img src="img/app-connect.jpg" alt="Wireframe of the app's Connect screen: the club chat with crisis resources pinned at the top" loading="lazy"><span>Connect</span></a>
+      </div>
+      <div class="try"><b>Try this</b>Pick a feeling on Today and tap the suggested reset. Use the top bar to see the first-visit and returning screens.</div>
+      <a class="btn" href="club-mft-app-lofi.html" target="_blank" rel="noopener">Click through the app</a>
+    </article>
+</div>
+
+<h2 id="questions">What I'd love your reaction to</h2>
 <div class="two">
   <div class="box">
+    <h3>Questions</h3>
     <ul>
-      <li><b>All classes:</b> one view across all strands, with a filter.</li>
-      <li><b>Saved:</b> a place for practices a member wants to come back to.</li>
-      <li><b>Account &amp; subscription:</b> manage the plan in one place. The four legal pages live here too.</li>
+      <li><b>Home:</b> does "one thing for today" feel right, or too little?</li>
+      <li><b>Names:</b> do Practice, Connect and Gather make sense without explanation?</li>
+      <li><b>Returning:</b> after how long away should a member see the "welcome back" screen?</li>
+      <li><b>Welcome form:</b> should the app include it, or send people to the site?</li>
+      <li><b>Progress:</b> should first-visit steps be shared between site and app?</li>
     </ul>
   </div>
   <div class="box">
+    <h3>What I haven't seen or tested</h3>
     <ul>
-      <li><b>Crisis lines in Messages:</b> 988 and 1-833-TLC-MAMA, where moms are talking.</li>
-      <li><b>Remind me:</b> on Club Night and live sessions.</li>
-      <li><b>Calendar and list views:</b> for Events.</li>
-      <li><b>"Pretty steady" on Reset:</b> a 1–2 setting that points to the Soundtrack or Club Night.</li>
+      <li><b>Phones:</b> I haven't seen the live site on a phone.</li>
+      <li><b>Not seen:</b> sign-up, checkout, billing and the real chats.</li>
+      <li><b>Members:</b> none of this has been tested with beta members yet.</li>
+      <li><b>Safety:</b> crisis resources appear on Reset and are pinned in the Connect chats. Treat that as a placeholder for your safety review.</li>
     </ul>
   </div>
 </div>
 
-<h3 style="font-size:18px;margin:34px 0 8px">What we haven't seen or tested</h3>
-<div class="box">
-  <ul>
-    <li><b>Phones:</b> we haven't seen the live site on a phone.</li>
-    <li><b>Not seen:</b> checkout, billing and the real chats. The sitemap lists those pages from their links.</li>
-    <li><b>Members:</b> none of this has been tested with beta members yet.</li>
-    <li><b>Dates and counts:</b> events, times and "12 moms around" are made up.</li>
-    <li><b>Safety:</b> we should treat the crisis resources as a placeholder for our own review.</li>
-  </ul>
+<h2 id="behind">Behind the proposal</h2>
+<p class="sectionlede">For anyone who wants to see how I got here.</p>
+<div class="two">
+<article class="card">
+      <div class="meta"><span class="tag">Read</span></div>
+      <h3>What I noticed</h3>
+      <p>What I looked at in the member area, what I recommend and why. It also says how confident I am in each point and what I haven't seen.</p>
+      <a class="btn" href="club-mft-audit-summary.html" target="_blank" rel="noopener">Read the audit</a>
+    </article>
+<article class="card">
+      <div class="meta"><span class="tag">Read</span></div>
+      <h3>Where a mom might get stuck</h3>
+      <p>Five stages from a mom's first day to coming back after time away: what she's thinking, where it could break, and a design idea for each.</p>
+      <a class="btn" href="club-mft-journey.html" target="_blank" rel="noopener">Open the journey map</a>
+    </article>
 </div>
 
-<h2 id="behind" style="font-size:20px;margin-top:40px">Behind the scenes</h2>
-<p class="sectionlede">For anyone who wants to see how we got here. Both open the live sites.</p>
+<h3 class="subhead">How the thinking evolved</h3>
+<p class="sectionlede">Two problems shaped most of this work, written the way a mom might say them. They come from my review and the team's own beta feedback, not from quotes by members.</p>
 <div class="two">
-  <article class="card">
-    <span class="tag">Read</span>
-    <h3>Member Experience Proposal</h3>
-    <p>The audit, the journey map and the first wireframes, with the research behind them.</p>
-    <a class="shot crop" href="https://jennapassmore.github.io/clubmft-experienceaudit/" target="_blank" rel="noopener"><img src="img/proposal-site.jpg" alt="The Member Experience Proposal site: the title, what members told us and what we need to decide" loading="lazy"><span>The Member Experience Proposal site</span></a>
-    <a class="btn alt" href="https://jennapassmore.github.io/clubmft-experienceaudit/" target="_blank" rel="noopener">Open the proposal</a>
-  </article>
-  <article class="card">
-    <span class="tag">Look</span>
-    <h3>The CLUB MFT playground</h3>
-    <p>Earlier explorations and drafts, all in one place.</p>
-    <a class="shot crop" href="https://jennapassmore.github.io/club-mft-playground/" target="_blank" rel="noopener"><img src="img/playground-site.jpg" alt="The CLUB MFT playground: the logo surrounded by stickers on a notebook page" loading="lazy"><span>The CLUB MFT playground</span></a>
-    <a class="btn alt" href="https://jennapassmore.github.io/club-mft-playground/" target="_blank" rel="noopener">Open the playground</a>
-  </article>
+  <div class="box">
+    <h3>"It feels like a website I'm reading, not a place where other moms are."</h3>
+    <ul>
+      <li><b>What I saw:</b> long, content-first pages, with the community a few clicks away.</li>
+      <li><b>What changed:</b> Home is now a feed of today's practice, notes from you and posts from moms.</li>
+      <li><b>Also:</b> a companion app, so quick moments don't need the whole site.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>"There's so much here, I don't know what to do today."</h3>
+    <ul>
+      <li><b>What I saw:</b> nine menu links, and a Home that shows everything at once. Your plan says beta members find it too much, too fast.</li>
+      <li><b>What changed:</b> four sections (Home, Practice, Connect, Gather) plus a reset button.</li>
+      <li><b>Also:</b> Home leads with one thing for today, with versions for a first visit and a return.</li>
+    </ul>
+  </div>
 </div>
+<p class="sectionlede" style="margin-top:14px">Along the way: a lower-fidelity look, Messages, a feedback button on every page, and post types with content notes.</p>
+
 
 <footer>Made by Jenna Passmore for CLUB MFT. These pages are drafts with made-up names and posts, and they include members-only details, so please keep them between us. Open them on a computer for the best view; they also work on a phone.</footer>
 </div>
